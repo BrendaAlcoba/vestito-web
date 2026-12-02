@@ -1,0 +1,82 @@
+/* ===== Admin Vestito: complementa styles.css (usa sus mismas variables) ===== */
+
+/* Header del admin: logo a la izquierda, botones a la derecha */
+.site-header .admin-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.admin-row {
+  border-radius: 12px;
+}
+
+.admin-row img {
+  border-radius: 8px;
+  background: var(--blush);
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-secondary,
+.btn-danger {
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  background: var(--blush);
+}
+
+.btn-danger {
+  background: transparent;
+  border: 1px solid #e0b4b4;
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #fdeaee;
+}
+
+.status-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--rose);
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .admin-row {
+    grid-template-columns: 56px 1fr;
+  }
+  .row-actions {
+    grid-column: 1 / -1;
+  }
+  .row-actions button {
+    flex: 1;
+  }
+}

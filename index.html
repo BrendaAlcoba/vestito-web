@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vestito | Indumentaria y complementos</title>
+  <meta name="description" content="Bikinis, remeras, calzados y accesorios. Envíos y retiros desde La Colonia, Junín, Mendoza." />
+  <meta name="theme-color" content="#ffb8d0" />
+  <link rel="icon" href="assets/logo-vestito.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Izquierda: Botón hamburguesa (3 rayas) + Menú desplegable -->
+      <div class="nav-dropdown">
+        <button
+          type="button"
+          id="menuToggleBtn"
+          class="hamburger-btn"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="headerNavMenu"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+
+        <nav id="headerNavMenu" class="dropdown-panel" aria-label="Secciones de la tienda" hidden>
+          <div class="dropdown-group">
+            <button
+              type="button"
+              id="coleccionSubToggle"
+              class="dropdown-item dropdown-subtrigger"
+              aria-expanded="false"
+              aria-controls="coleccionSubMenu"
+            >
+              <span>Colección</span>
+              <svg class="menu-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            <div id="coleccionSubMenu" class="dropdown-sublist" hidden>
+              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="all">Todo el catálogo</a>
+              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="promos">Promos</a>
+              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="calzados">Calzados</a>
+              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="marroquineria-accesorios">Marroquinería y accesorios</a>
+              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="bikinis">Bikinis</a>
+              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="remeras-tops">Remeras y tops</a>
+              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="pantalones-faldas">Pantalones y faldas</a>
+            </div>
+          </div>
+
+          <a href="#entregas" class="dropdown-item">Formas de entrega</a>
+          <a href="#ubicacion" class="dropdown-item">Ubicación del local</a>
+        </nav>
+      </div>
+
+      <!-- Centro: Nombre de marca centrado -->
+      <a href="#top" class="brand-link brand-center" aria-label="Vestito inicio">
+        <span class="brand-wordmark">vestitoo</span>
+      </a>
+
+      <!-- Derecha: Bolsa de compras -->
+      <div class="header-actions">
+        <button type="button" id="openCartBtn" class="cart-btn" aria-label="Abrir bolsa">
+          <svg class="icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8.5h14l-1.1 11.2a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8L5 8.5Z" />
+            <path d="M8.5 8.5V6.8a3.5 3.5 0 0 1 7 0v1.7" />
+          </svg>
+          <span id="cartCount" class="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+
+        <h1 class="hero-brand reveal-title" style="--delay: 0.35s;">
+          vestitoo
+        </h1>
+
+        <p class="hero-tagline reveal-item" style="--delay: 0.85s;">
+          Indumentaria y complementos.
+        </p>
+
+        <p class="hero-subtitle reveal-item" style="--delay: 1.05s;">
+          Bikinis, remeras, calzados y accesorios. Retiros en La Colonia y envíos a todo el país.
+        </p>
+
+        <div class="hero-actions reveal-item" style="--delay: 1.25s;">
+          <a href="#catalogo" class="btn btn-solid">Explorar colección</a>
+          <a id="heroWhatsappLink" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="hero-art reveal-logo" style="--delay: 0.25s;">
+        <div class="logo-aura" aria-hidden="true"></div>
+        <img
+          src="assets/logo-vestito.jpeg"
+          alt="Logo de Vestito: letra V rosa brillante"
+          class="hero-logo-blended"
+        />
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="catalog-header">
+        <div>
+          <h2 id="activeCategoryTitle" class="catalog-title">Todas las prendas</h2>
+          <span id="productCountLabel" class="catalog-count"></span>
+        </div>
+        <input
+          type="search"
+          id="catalogSearch"
+          class="catalog-search"
+          placeholder="Buscar prenda..."
+          aria-label="Buscar prenda"
+        />
+      </div>
+
+      <nav id="categoryNav" class="category-nav" aria-label="Categorías"></nav>
+
+      <div id="productGrid" class="product-grid" aria-live="polite">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+
+      <div id="loadMoreWrap" class="load-more-wrap" hidden>
+        <button type="button" id="loadMoreBtn" class="btn btn-ghost">Ver más</button>
+      </div>
+    </section>
+
+    <section class="delivery-section reveal-on-scroll" id="entregas" aria-label="Formas de entrega y retiro">
+      <div class="section-heading">
+        <span class="hero-kicker">Envíos &amp; Retiros</span>
+        <h2>Formas de entrega</h2>
+        <p class="section-sub">Seleccionás tu opción preferida desde la bolsa al finalizar tu pedido.</p>
+      </div>
+
+      <div class="delivery-grid">
+        <article class="delivery-card reveal-on-scroll" style="--stagger: 0.05s;">
+          <div class="delivery-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </div>
+          <h3>Retiro en local</h3>
+          <p><strong>@celular tienda store</strong> — Isidoro Bousquets 503, La Colonia, Junín.</p>
+          <span class="delivery-meta">Lun a sáb · 10 a 13 y 18 a 21 hs</span>
+        </article>
+
+        <article class="delivery-card delivery-card-moto reveal-on-scroll" style="--stagger: 0.14s;">
+          <div class="delivery-icon" aria-hidden="true">
+            <!-- Moto estilo silueta con motociclista y casco -->
+            <svg class="moto-svg" viewBox="0 0 64 64" width="30" height="30" fill="currentColor">
+              <!-- Casco y visor -->
+              <path d="M36 9a6.5 6.5 0 0 1 6.4 5.5h-4.6v2.8h4.5A6.5 6.5 0 1 1 36 9Z"/>
+              <!-- Torso y brazo al manubrio -->
+              <path d="M29.5 18.5c2.2-1.2 4.8-.3 5.9 1.8l2.5 4.7h5.6a2.2 2.2 0 0 1 0 4.4h-7a2.2 2.2 0 0 1-1.9-1.1l-1.9-3.4-3.4 5.6 5.4 2.8a2.3 2.3 0 0 1 1.2 2v6.2a2.3 2.3 0 0 1-4.6 0v-4.8l-6.4-3.3a3.6 3.6 0 0 1-1.5-5l4.1-9.9Z"/>
+              <!-- Asiento, tanque y faro -->
+              <path d="M14 33h13.5l5.5 2.4 5.5-2.6c1.5-.7 3.2-.5 4.4.5l2.2-3.5 3.2 1.6-2.4 4.3 2.6 5.5-2.6 1.2-2.2-4.6-6.2 7.2H24.5l-3.2-6H14a2 2 0 0 1 0-4Zm34.5-3.2 3.5-1.2v6.8l-3.5-1.2v-4.4Z"/>
+              <!-- Guardabarros trasero y delantero -->
+              <path d="M10.5 41.5a9.5 9.5 0 0 1 15.8-3.8l-2 2.1a6.6 6.6 0 0 0-11 2.7l-2.8-1Zm32.5-3.8a9.5 9.5 0 0 1 13.8 1.5l-2.4 1.8a6.5 6.5 0 0 0-9.4-1l-2-2.3Z"/>
+              <!-- Rueda trasera -->
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M18 41a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 3.4a4.1 4.1 0 1 0 0 8.2 4.1 4.1 0 0 0 0-8.2Z"/>
+              <!-- Rueda delantera -->
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M49 41a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 3.4a4.1 4.1 0 1 0 0 8.2 4.1 4.1 0 0 0 0-8.2Z"/>
+            </svg>
+          </div>
+          <h3>Uber Moto</h3>
+          <p>Envíos en el día dentro de la zona. Al pedir, ingresás calle y altura sin links.</p>
+          <span class="delivery-meta">Lunes a sábados</span>
+        </article>
+
+        <article class="delivery-card reveal-on-scroll" style="--stagger: 0.23s;">
+          <div class="delivery-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+            </svg>
+          </div>
+          <h3>Correo Argentino</h3>
+          <p>Envíos a todo el país, coordinados directamente por WhatsApp.</p>
+          <span class="delivery-meta">Envíos nacionales</span>
+        </article>
+      </div>
+
+      <div class="location-box reveal-on-scroll" id="ubicacion">
+        <div class="location-info">
+          <h3>Punto de retiro en La Colonia</h3>
+          <p>Isidoro Bousquets 503, La Colonia, Junín, Mendoza (M5570) — en <strong>@celular tienda store</strong>.</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Isidoro+Bousquets+503+La+Colonia+Junin+Mendoza" target="_blank" rel="noopener" class="btn btn-ghost">
+            Abrir en Google Maps
+          </a>
+        </div>
+        <div class="map-frame">
+          <iframe
+            title="Ubicación de retiro Vestito en Isidoro Bousquets 503, La Colonia, Junín, Mendoza"
+            src="https://www.google.com/maps?q=Isidoro%20Bousquets%20503,%20La%20Colonia,%20Jun%C3%ADn,%20Mendoza&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-clean">
+      <div class="footer-brand">
+        <span class="brand-wordmark">vestitoo</span>
+        <p>Indumentaria y complementos · La Colonia, Junín, Mendoza.</p>
+      </div>
+      <div class="footer-contact">
+        <p>Teléfono: <a id="footerPhoneLink" href="https://wa.me/5492634794563" target="_blank" rel="noopener">+54 9 263 479-4563</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/vestitoo" target="_blank" rel="noopener">@vestitoo</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Vestito.</div>
+  </footer>
+
+  <div id="cartBackdrop" class="cart-backdrop" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Carrito de compras" hidden>
+    <div class="cart-drawer-header">
+      <h2>Tu carrito</h2>
+      <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Cerrar carrito">Cerrar</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <form id="checkoutForm" class="checkout-form">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+
+      <fieldset class="delivery-options">
+        <legend>Entrega</legend>
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="retiro" checked />
+          <span>Retiro en @celular tienda store (Isidoro Bousquets 503)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="uber_moto" />
+          <span>Envío por Uber Moto (lunes a sábados)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="correo_argentino" />
+          <span>Correo Argentino (se coordina por WhatsApp)</span>
+        </label>
+      </fieldset>
+
+      <div id="uberAddressField" class="field-group" hidden>
+        <label for="streetAddress">Calle y altura</label>
+        <input type="text" id="streetAddress" name="streetAddress" placeholder="Ej: San Martín 245, La Colonia" autocomplete="street-address" />
+        <small class="field-hint">Escribila sin links ni ubicaciones compartidas.</small>
+      </div>
+
+      <p id="correoNotice" class="correo-notice" hidden>
+        Te vamos a pedir los datos de envío por WhatsApp.
+      </p>
+
+      <p id="checkoutError" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="primary-btn">Enviar pedido por WhatsApp</button>
+    </form>
+  </aside>
+
+  <a id="floatWhatsappLink" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script type="module" src="js/store.js"></script>
+  <script type="module" src="js/cart.js"></script>
+</body>
+</html>
