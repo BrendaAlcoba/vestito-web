@@ -16,16 +16,27 @@ const streetAddressInput = document.getElementById("streetAddress");
 const correoNotice = document.getElementById("correoNotice");
 const checkoutError = document.getElementById("checkoutError");
 
-let cart = loadCart();
+// Un talle "real" es cualquier valor que no esté vacío ni sea el viejo "Único"
+function hasTalle(t) {
+  return Boolean(t) && !["único", "unico"].includes(String(t).trim().toLowerCase());
+}
+
+// Limpia bolsas guardadas con el formato anterior (talle "Único")
+function normalizeItem(item) {
+  const talle = hasTalle(item.talle) ? String(item.talle).trim() : "";
+  return { ...item, talle, key: `${item.id}__${talle}` };
+}
 
 function loadCart() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed.filter((i) => i && i.id).map(normalizeItem) : [];
   } catch {
     return [];
   }
 }
+
+let cart = loadCart();
 
 function emitCartUpdated() {
   document.dispatchEvent(new CustomEvent("vestito:cart-updated", { detail: { items: cart } }));
@@ -65,15 +76,17 @@ export function closeCart() {
   openCartBtn?.focus();
 }
 
-export function addToCart(product, talle = "Único") {
-  const key = `${product.id}__${talle}`;
+// Devuelve true si se agregó la unidad, false si no (por ejemplo, sin más stock)
+export function addToCart(product, talle = "") {
+  const size = hasTalle(talle) ? String(talle).trim() : "";
+  const key = `${product.id}__${size}`;
   const stock = Number(product.stock) || 0;
   const existing = cart.find((item) => item.key === key);
 
   if (existing) {
     if (stock > 0 && existing.cantidad >= stock) {
       showToast(`Solo quedan ${stock} unidades de este producto.`);
-      return;
+      return false;
     }
     existing.cantidad += 1;
     if (stock > 0) existing.stock = stock;
@@ -84,7 +97,7 @@ export function addToCart(product, talle = "Único") {
       nombre: product.nombre,
       precio: Number(product.precio) || 0,
       imagenUrl: product.imagenUrl || "",
-      talle,
+      talle: size,
       stock,
       cantidad: 1
     });
@@ -95,6 +108,7 @@ export function addToCart(product, talle = "Único") {
   openCartBtn?.classList.remove("bump");
   void openCartBtn?.offsetWidth;
   openCartBtn?.classList.add("bump");
+  return true;
 }
 
 function updateQty(key, delta) {
@@ -142,7 +156,7 @@ function renderCart() {
         <img src="${esc(optimizeImg(item.imagenUrl, 160))}" alt="${esc(item.nombre)}" />
         <div>
           <p class="cart-item-title">${esc(item.nombre)}</p>
-          <p class="cart-item-meta">Talle ${esc(item.talle)} · ${formatPrice(item.precio)}</p>
+          <p class="cart-item-meta">${hasTalle(item.talle) ? `Talle ${esc(item.talle)} · ` : ""}${formatPrice(item.precio)}</p>
           <div class="qty-controls">
             <button type="button" data-action="dec" data-key="${esc(item.key)}" aria-label="Restar una unidad">−</button>
             <span>${item.cantidad}</span>
@@ -157,9 +171,9 @@ function renderCart() {
 
 window.VestitoCart = {
   getItems: () => cart.map((i) => ({ ...i, qty: i.cantidad })),
-  incrementItem: (id, talle = "Único") => updateQty(`${id}__${talle}`, 1),
-  decrementItem: (id, talle = "Único") => updateQty(`${id}__${talle}`, -1),
-  removeItemByProduct: (id, talle = "Único") => removeItem(`${id}__${talle}`)
+  incrementItem: (id, talle = "") => updateQty(`${id}__${talle}`, 1),
+  decrementItem: (id, talle = "") => updateQty(`${id}__${talle}`, -1),
+  removeItemByProduct: (id, talle = "") => removeItem(`${id}__${talle}`)
 };
 
 // Un solo listener para todos los botones del carrito
@@ -207,7 +221,8 @@ function handleCheckout(event) {
   }
 
   const lines = cart.map(
-    (item) => `• ${item.cantidad}x ${item.nombre} (Talle: ${item.talle}) - ${formatPrice(item.precio * item.cantidad)}`
+    (item) =>
+      `• ${item.cantidad}x ${item.nombre}${hasTalle(item.talle) ? ` (Talle: ${item.talle})` : ""} - ${formatPrice(item.precio * item.cantidad)}`
   );
 
   let entregaTexto;

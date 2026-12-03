@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-vestito.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
@@ -17,7 +17,7 @@
     <div class="header-inner admin-header-inner">
       <a href="index.html" class="brand-link" aria-label="Vestito, volver a la tienda">
         <img src="assets/logo-vestito.jpeg" alt="" class="brand-logo" />
-        <span class="brand-wordmark"></span>
+        <span class="brand-wordmark">Vestito</span>
       </a>
       <div class="header-actions">
         <a href="index.html" class="icon-btn">Ver tienda</a>
@@ -34,34 +34,55 @@
       <form id="loginForm" class="field-group login-form">
         <div class="field-group">
           <label for="loginEmail">Correo electrónico</label>
-          <input type="email" id="loginEmail" required autocomplete="email" placeholder="admin@vestito.com" />
+          <input type="email" id="loginEmail" required autocomplete="email" placeholder="Ej: vestito@gmail.com" />
         </div>
         <div class="field-group">
           <label for="loginPassword">Contraseña</label>
           <input type="password" id="loginPassword" required autocomplete="current-password" />
         </div>
         <p id="loginError" class="form-error" role="alert" hidden></p>
+        <p id="loginInfo" class="status-note" role="status" hidden></p>
         <button type="submit" class="primary-btn">Iniciar sesión</button>
+        <button type="button" id="forgotPasswordBtn" class="btn-secondary">¿Olvidaste tu contraseña?</button>
       </form>
     </section>
 
     <section id="dashboardSection" hidden>
       <div class="admin-topbar">
         <div>
-          <h1>Vestito — Gestión de prendas</h1>
+          <h1>Vestito — Administración</h1>
         </div>
         <span id="userBadge" class="field-hint"></span>
       </div>
 
-      <div class="admin-grid">
-        <form id="productForm" class="panel-card">
-          <h2 id="formTitle">Nuevo producto</h2>
-          <input type="hidden" id="editingId" />
-          <input type="hidden" id="existingImageUrl" />
+      <nav class="admin-tabs" role="tablist" aria-label="Secciones del panel">
+        <button type="button" role="tab" id="tabProductos" class="admin-tab active" data-tab="productos" aria-selected="true">
+          Productos
+        </button>
+        <button type="button" role="tab" id="tabAgregar" class="admin-tab" data-tab="agregar" aria-selected="false">
+          + Agregar producto
+        </button>
+        <button type="button" role="tab" id="tabPortadas" class="admin-tab" data-tab="portadas" aria-selected="false">
+          Portadas
+        </button>
+      </nav>
+
+      <div id="viewProductos" class="admin-view" data-view="productos">
+        <div class="panel-card">
+          <h2>Productos cargados</h2>
+          <div id="adminProductList" class="admin-list">
+            <p class="status-message">Cargando productos...</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="viewAgregar" class="admin-view" data-view="agregar" hidden>
+        <form id="productForm" class="panel-card admin-form-card">
+          <h2>Agregar producto</h2>
 
           <div class="field-group">
             <label for="prodNombre">Nombre</label>
-            <input type="text" id="prodNombre" required placeholder="Ej: Bikini triángulo rosa" />
+            <input type="text" id="prodNombre" required placeholder="Ej: Bandolera" />
           </div>
 
           <div class="field-group">
@@ -72,27 +93,27 @@
           <div class="field-group">
             <label for="prodPrecio">Precio (ARS)</label>
             <input type="number" id="prodPrecio" min="0" step="any" required placeholder="28000" />
+            <small id="prodPrecioPreview" class="price-preview">Se verá como: $0</small>
           </div>
 
           <div class="field-group">
-            <label for="prodTalles">Talles (separados por coma)</label>
-            <input type="text" id="prodTalles" value="S, M, L" placeholder="S, M, L o Único" />
+            <label for="prodTalles">Talles (separados por coma, opcional)</label>
+            <input type="text" id="prodTalles" placeholder="Ej: S, M, L, XL (vacío si no aplica)" />
           </div>
 
           <div class="field-group">
             <label for="prodStock">Stock disponible</label>
-            <input type="number" id="prodStock" min="0" step="1" value="5" required />
+            <input type="number" id="prodStock" min="0" step="1" value="5" placeholder="Ej: 5" />
           </div>
 
           <div class="field-group">
             <label for="prodDescripcion">Descripción breve (opcional)</label>
-            <textarea id="prodDescripcion" rows="2" placeholder="Detalle de tela, talle o promo..."></textarea>
+            <textarea id="prodDescripcion" rows="2" placeholder="Detalle de tela, medidas, color..."></textarea>
           </div>
 
           <div class="field-group">
             <label for="prodImagen">Foto del producto</label>
             <input type="file" id="prodImagen" accept="image/*" />
-            <small class="field-hint">Se sube a Cloudinary en la carpeta de la categoría.</small>
           </div>
 
           <label class="radio-option">
@@ -105,16 +126,12 @@
 
           <div class="form-actions">
             <button type="submit" id="saveProductBtn" class="primary-btn">Guardar producto</button>
-            <button type="button" id="cancelEditBtn" class="btn-secondary" hidden>Cancelar</button>
           </div>
         </form>
+      </div>
 
-        <div class="panel-card">
-          <h2>Productos cargados</h2>
-          <div id="adminProductList" class="admin-list">
-            <p class="status-message">Cargando productos...</p>
-          </div>
-        </div>
+      <div id="viewPortadas" class="admin-view" data-view="portadas" hidden>
+        <div id="coverPanelMount"></div>
       </div>
     </section>
   </main>

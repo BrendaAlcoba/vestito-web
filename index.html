@@ -9,16 +9,12 @@
   <link rel="icon" href="assets/logo-vestito.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <!-- Izquierda: Botón hamburguesa (3 rayas) + Menú desplegable -->
       <div class="nav-dropdown">
         <button
           type="button"
@@ -36,6 +32,8 @@
         </button>
 
         <nav id="headerNavMenu" class="dropdown-panel" aria-label="Secciones de la tienda" hidden>
+          <a href="#top" class="dropdown-item">Inicio</a>
+
           <div class="dropdown-group">
             <button
               type="button"
@@ -51,13 +49,12 @@
             </button>
 
             <div id="coleccionSubMenu" class="dropdown-sublist" hidden>
-              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="all">Todo el catálogo</a>
-              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="promos">Promos</a>
-              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="calzados">Calzados</a>
-              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="marroquineria-accesorios">Marroquinería y accesorios</a>
-              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="bikinis">Bikinis</a>
-              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="remeras-tops">Remeras y tops</a>
-              <a href="#catalogo" class="dropdown-subitem" data-nav-cat="pantalones-faldas">Pantalones y faldas</a>
+              <a href="coleccion.html" class="dropdown-subitem">Todo el catálogo</a>
+              <a href="coleccion.html?cat=promos" class="dropdown-subitem">Promos</a>
+              <a href="coleccion.html?cat=calzados" class="dropdown-subitem">Calzados</a>
+              <a href="coleccion.html?cat=marroquineria-accesorios" class="dropdown-subitem">Marroquinería y accesorios</a>
+              <a href="coleccion.html?cat=bikinis" class="dropdown-subitem">Bikinis</a>
+              <a href="coleccion.html?cat=remeras-tops" class="dropdown-subitem">Remeras y tops</a>
             </div>
           </div>
 
@@ -66,12 +63,10 @@
         </nav>
       </div>
 
-      <!-- Centro: Nombre de marca centrado -->
       <a href="#top" class="brand-link brand-center" aria-label="Vestito inicio">
-        <span class="brand-wordmark">vestitoo</span>
+        <span class="brand-wordmark">Vestito</span>
       </a>
 
-      <!-- Derecha: Bolsa de compras -->
       <div class="header-actions">
         <button type="button" id="openCartBtn" class="cart-btn" aria-label="Abrir bolsa">
           <svg class="icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -89,9 +84,8 @@
       <div class="hero-glow" aria-hidden="true"></div>
 
       <div class="hero-copy">
-
         <h1 class="hero-brand reveal-title" style="--delay: 0.35s;">
-          vestitoo
+          VESTITO
         </h1>
 
         <p class="hero-tagline reveal-item" style="--delay: 0.85s;">
@@ -103,7 +97,7 @@
         </p>
 
         <div class="hero-actions reveal-item" style="--delay: 1.25s;">
-          <a href="#catalogo" class="btn btn-solid">Explorar colección</a>
+          <a href="#colecciones" class="btn btn-solid">Explorar colección</a>
           <a id="heroWhatsappLink" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
         </div>
       </div>
@@ -118,29 +112,27 @@
       </div>
     </section>
 
-    <section class="catalog-section" id="catalogo">
-      <div class="catalog-header">
+    <!-- Colecciones deslizables: se completan solas desde los productos -->
+    <section class="collections-section reveal-on-scroll" id="colecciones" aria-label="Colecciones">
+      <div class="collections-header">
         <div>
-          <h2 id="activeCategoryTitle" class="catalog-title">Todas las prendas</h2>
-          <span id="productCountLabel" class="catalog-count"></span>
+          <span class="hero-kicker">Colecciones</span>
+          <h2 class="collections-title">Elegí tu estilo</h2>
         </div>
-        <input
-          type="search"
-          id="catalogSearch"
-          class="catalog-search"
-          placeholder="Buscar prenda..."
-          aria-label="Buscar prenda"
-        />
+        <div class="collections-arrows">
+          <button type="button" id="collPrev" class="coll-arrow" aria-label="Colecciones anteriores">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+          </button>
+          <button type="button" id="collNext" class="coll-arrow" aria-label="Más colecciones">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </div>
       </div>
-
-      <nav id="categoryNav" class="category-nav" aria-label="Categorías"></nav>
-
-      <div id="productGrid" class="product-grid" aria-live="polite">
-        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-      </div>
-
-      <div id="loadMoreWrap" class="load-more-wrap" hidden>
-        <button type="button" id="loadMoreBtn" class="btn btn-ghost">Ver más</button>
+      <div id="collectionsTrack" class="collections-track">
+        <div class="collection-skeleton"></div>
+        <div class="collection-skeleton"></div>
+        <div class="collection-skeleton"></div>
+        <div class="collection-skeleton"></div>
       </div>
     </section>
 
@@ -165,19 +157,12 @@
 
         <article class="delivery-card delivery-card-moto reveal-on-scroll" style="--stagger: 0.14s;">
           <div class="delivery-icon" aria-hidden="true">
-            <!-- Moto estilo silueta con motociclista y casco -->
             <svg class="moto-svg" viewBox="0 0 64 64" width="30" height="30" fill="currentColor">
-              <!-- Casco y visor -->
               <path d="M36 9a6.5 6.5 0 0 1 6.4 5.5h-4.6v2.8h4.5A6.5 6.5 0 1 1 36 9Z"/>
-              <!-- Torso y brazo al manubrio -->
               <path d="M29.5 18.5c2.2-1.2 4.8-.3 5.9 1.8l2.5 4.7h5.6a2.2 2.2 0 0 1 0 4.4h-7a2.2 2.2 0 0 1-1.9-1.1l-1.9-3.4-3.4 5.6 5.4 2.8a2.3 2.3 0 0 1 1.2 2v6.2a2.3 2.3 0 0 1-4.6 0v-4.8l-6.4-3.3a3.6 3.6 0 0 1-1.5-5l4.1-9.9Z"/>
-              <!-- Asiento, tanque y faro -->
               <path d="M14 33h13.5l5.5 2.4 5.5-2.6c1.5-.7 3.2-.5 4.4.5l2.2-3.5 3.2 1.6-2.4 4.3 2.6 5.5-2.6 1.2-2.2-4.6-6.2 7.2H24.5l-3.2-6H14a2 2 0 0 1 0-4Zm34.5-3.2 3.5-1.2v6.8l-3.5-1.2v-4.4Z"/>
-              <!-- Guardabarros trasero y delantero -->
               <path d="M10.5 41.5a9.5 9.5 0 0 1 15.8-3.8l-2 2.1a6.6 6.6 0 0 0-11 2.7l-2.8-1Zm32.5-3.8a9.5 9.5 0 0 1 13.8 1.5l-2.4 1.8a6.5 6.5 0 0 0-9.4-1l-2-2.3Z"/>
-              <!-- Rueda trasera -->
               <path fill-rule="evenodd" clip-rule="evenodd" d="M18 41a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 3.4a4.1 4.1 0 1 0 0 8.2 4.1 4.1 0 0 0 0-8.2Z"/>
-              <!-- Rueda delantera -->
               <path fill-rule="evenodd" clip-rule="evenodd" d="M49 41a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 3.4a4.1 4.1 0 1 0 0 8.2 4.1 4.1 0 0 0 0-8.2Z"/>
             </svg>
           </div>
@@ -216,13 +201,12 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
     <div class="footer-clean">
       <div class="footer-brand">
-        <span class="brand-wordmark">vestitoo</span>
+        <span class="brand-wordmark">Vestito</span>
         <p>Indumentaria y complementos · La Colonia, Junín, Mendoza.</p>
       </div>
       <div class="footer-contact">

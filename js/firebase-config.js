@@ -41,6 +41,5 @@ export const CATEGORIAS = [
   { slug: "calzados", nombre: "Calzados" },
   { slug: "marroquineria-accesorios", nombre: "Marroquinería y accesorios" },
   { slug: "bikinis", nombre: "Bikinis" },
-  { slug: "remeras-tops", nombre: "Remeras y tops" },
-  { slug: "pantalones-faldas", nombre: "Pantalones y faldas" }
+  { slug: "remeras-tops", nombre: "Remeras y tops" }
 ];

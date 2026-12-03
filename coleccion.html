@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colección | Vestito</title>
+  <meta name="description" content="Colección de Vestito: bikinis, remeras, calzados y accesorios. Envíos y retiros desde La Colonia, Junín, Mendoza." />
+  <meta name="theme-color" content="#ffb8d0" />
+  <link rel="icon" href="assets/logo-vestito.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="nav-dropdown">
+        <button
+          type="button"
+          id="menuToggleBtn"
+          class="hamburger-btn"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="headerNavMenu"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+
+        <nav id="headerNavMenu" class="dropdown-panel" aria-label="Secciones de la tienda" hidden>
+          <a href="index.html" class="dropdown-item">Inicio</a>
+
+          <div class="dropdown-group">
+            <button
+              type="button"
+              id="coleccionSubToggle"
+              class="dropdown-item dropdown-subtrigger"
+              aria-expanded="false"
+              aria-controls="coleccionSubMenu"
+            >
+              <span>Colección</span>
+              <svg class="menu-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            <div id="coleccionSubMenu" class="dropdown-sublist" hidden>
+              <a href="coleccion.html" class="dropdown-subitem">Todo el catálogo</a>
+              <a href="coleccion.html?cat=promos" class="dropdown-subitem">Promos</a>
+              <a href="coleccion.html?cat=calzados" class="dropdown-subitem">Calzados</a>
+              <a href="coleccion.html?cat=marroquineria-accesorios" class="dropdown-subitem">Marroquinería y accesorios</a>
+              <a href="coleccion.html?cat=bikinis" class="dropdown-subitem">Bikinis</a>
+              <a href="coleccion.html?cat=remeras-tops" class="dropdown-subitem">Remeras y tops</a>
+            </div>
+          </div>
+
+          <a href="index.html#entregas" class="dropdown-item">Formas de entrega</a>
+          <a href="index.html#ubicacion" class="dropdown-item">Ubicación del local</a>
+        </nav>
+      </div>
+
+      <a href="index.html" class="brand-link brand-center" aria-label="Vestito, volver al inicio">
+        <span class="brand-wordmark">Vestito</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="openCartBtn" class="cart-btn" aria-label="Abrir bolsa">
+          <svg class="icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8.5h14l-1.1 11.2a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8L5 8.5Z" />
+            <path d="M8.5 8.5V6.8a3.5 3.5 0 0 1 7 0v1.7" />
+          </svg>
+          <span id="cartCount" class="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="catalog-section collection-page">
+      <nav id="breadcrumb" class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a>
+        <span class="bc-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Colección</span>
+      </nav>
+
+      <div class="catalog-header">
+        <div>
+          <h1 id="activeCategoryTitle" class="catalog-title">Colección</h1>
+          <span id="productCountLabel" class="catalog-count"></span>
+        </div>
+        <input
+          type="search"
+          id="catalogSearch"
+          class="catalog-search"
+          placeholder="Buscar prenda..."
+          aria-label="Buscar prenda"
+        />
+      </div>
+
+      <div id="productGrid" class="product-grid" aria-live="polite">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+
+      <div id="loadMoreWrap" class="load-more-wrap" hidden>
+        <button type="button" id="loadMoreBtn" class="btn btn-ghost">Ver más</button>
+      </div>
+
+      <div id="otherCollections" class="other-collections" hidden>
+        <h2 id="otherCollectionsTitle">Seguí explorando</h2>
+        <nav id="otherCollectionsList" class="category-nav" aria-label="Otras colecciones"></nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-clean">
+      <div class="footer-brand">
+        <span class="brand-wordmark">Vestito</span>
+        <p>Indumentaria y complementos · La Colonia, Junín, Mendoza.</p>
+      </div>
+      <div class="footer-contact">
+        <p>Teléfono: <a id="footerPhoneLink" href="https://wa.me/5492634794563" target="_blank" rel="noopener">+54 9 263 479-4563</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/vestitoo" target="_blank" rel="noopener">@vestitoo</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Vestito.</div>
+  </footer>
+
+  <div id="cartBackdrop" class="cart-backdrop" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Carrito de compras" hidden>
+    <div class="cart-drawer-header">
+      <h2>Tu carrito</h2>
+      <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Cerrar carrito">Cerrar</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <form id="checkoutForm" class="checkout-form">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+
+      <fieldset class="delivery-options">
+        <legend>Entrega</legend>
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="retiro" checked />
+          <span>Retiro en @celular tienda store (Isidoro Bousquets 503)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="uber_moto" />
+          <span>Envío por Uber Moto (lunes a sábados)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="correo_argentino" />
+          <span>Correo Argentino (se coordina por WhatsApp)</span>
+        </label>
+      </fieldset>
+
+      <div id="uberAddressField" class="field-group" hidden>
+        <label for="streetAddress">Calle y altura</label>
+        <input type="text" id="streetAddress" name="streetAddress" placeholder="Ej: San Martín 245, La Colonia" autocomplete="street-address" />
+        <small class="field-hint">Escribila sin links ni ubicaciones compartidas.</small>
+      </div>
+
+      <p id="correoNotice" class="correo-notice" hidden>
+        Te vamos a pedir los datos de envío por WhatsApp.
+      </p>
+
+      <p id="checkoutError" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="primary-btn">Enviar pedido por WhatsApp</button>
+    </form>
+  </aside>
+
+  <a id="floatWhatsappLink" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script type="module" src="js/collection.js"></script>
+  <script type="module" src="js/cart.js"></script>
+</body>
+</html>
