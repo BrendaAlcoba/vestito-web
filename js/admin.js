@@ -22,6 +22,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { auth, db, CLOUDINARY_CONFIG, CATEGORIAS } from "./firebase-config.js";
 import { formatPrice, esc, optimizeImg } from "./utils.js";
+import { createPhotoManager, uploadInOrder } from "./photo-manager.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -60,6 +61,7 @@ let activeTab = "productos";
 let customCovers = {}; // { [slug]: url }
 
 const MAX_IMAGE_MB = 8;
+const MAX_PHOTOS = 5;
 
 const LOGIN_ERRORS = {
   "auth/invalid-credential": "Correo o contraseña incorrectos.",
@@ -155,9 +157,20 @@ function parseTalles(text) {
   return text.split(",").map((t) => t.trim()).filter(Boolean);
 }
 
+function getProductImages(product) {
+  const list = Array.isArray(product?.imagenesUrl)
+    ? product.imagenesUrl
+    : Array.isArray(product?.images)
+      ? product.images
+      : [];
+  const cleaned = list.map((u) => String(u || "").trim()).filter(Boolean);
+  if (cleaned.length) return cleaned;
+  return product?.imagenUrl ? [String(product.imagenUrl).trim()] : [];
+}
+
 function validateImage(file) {
   if (file && file.size > MAX_IMAGE_MB * 1024 * 1024) {
-    throw new Error(`La foto pesa más de ${MAX_IMAGE_MB} MB. Elegí una más liviana.`);
+    throw new Error(`La foto "${file.name}" pesa más de ${MAX_IMAGE_MB} MB. Elegí una más liviana.`);
   }
 }
 
@@ -189,27 +202,15 @@ function updatePricePreview(inputEl, previewEl) {
 }
 
 /* ===== Formulario para agregar producto ===== */
-const newPreview = document.createElement("img");
-newPreview.className = "new-img-preview";
-newPreview.alt = "Vista previa de la foto";
-newPreview.hidden = true;
-prodImagen.after(newPreview);
-let newPreviewUrl = null;
+const newPhotosMount = document.createElement("div");
+prodImagen.after(newPhotosMount);
+const newPhotos = createPhotoManager(newPhotosMount, { max: MAX_PHOTOS });
 
-function clearNewPreview() {
-  if (newPreviewUrl) URL.revokeObjectURL(newPreviewUrl);
-  newPreviewUrl = null;
-  newPreview.hidden = true;
-  newPreview.removeAttribute("src");
-}
-
+// Cada vez que elige fotos se suman a la lista (se pueden elegir varias veces)
 prodImagen.addEventListener("change", () => {
-  clearNewPreview();
-  const file = prodImagen.files?.[0];
-  if (!file) return;
-  newPreviewUrl = URL.createObjectURL(file);
-  newPreview.src = newPreviewUrl;
-  newPreview.hidden = false;
+  const { skipped } = newPhotos.addFiles(prodImagen.files);
+  prodImagen.value = "";
+  if (skipped) toast(`Máximo ${MAX_PHOTOS} fotos por producto.`, true);
 });
 
 prodPrecio?.addEventListener("input", () => updatePricePreview(prodPrecio, prodPrecioPreview));
@@ -223,7 +224,7 @@ function resetForm() {
   prodTalles.value = "";
   prodStock.value = "5";
   prodActivo.checked = true;
-  clearNewPreview();
+  newPhotos.clear();
   updatePricePreview(prodPrecio, prodPrecioPreview);
   formError.hidden = true;
 }
@@ -236,12 +237,17 @@ productForm?.addEventListener("submit", async (e) => {
   saveProductBtn.disabled = true;
 
   try {
-    const file = prodImagen.files?.[0];
-    if (!file) throw new Error("Elegí una foto para el producto nuevo.");
-    validateImage(file);
+    const photos = newPhotos.getItems();
+    if (!photos.length) throw new Error("Elegí al menos una foto para el producto nuevo.");
+    photos.forEach((p) => validateImage(p.file));
 
-    formStatus.textContent = "Subiendo foto...";
-    const imageUrl = await uploadToCloudinary(file, prodCategoria.value);
+    const uploadedUrls = await uploadInOrder(
+      photos,
+      (file) => uploadToCloudinary(file, prodCategoria.value),
+      (i, total) => {
+        formStatus.textContent = `Subiendo foto ${i} de ${total}...`;
+      }
+    );
 
     await addDoc(collection(db, "productos"), {
       nombre: prodNombre.value.trim(),
@@ -250,7 +256,8 @@ productForm?.addEventListener("submit", async (e) => {
       talles: parseTalles(prodTalles.value),
       stock: Math.max(0, Math.floor(Number(prodStock.value) || 0)),
       descripcion: prodDescripcion.value.trim(),
-      imagenUrl: imageUrl,
+      imagenUrl: uploadedUrls[0],
+      imagenesUrl: uploadedUrls,
       activo: prodActivo.checked,
       creadoEn: serverTimestamp(),
       actualizadoEn: serverTimestamp()
@@ -300,7 +307,7 @@ async function loadCustomCovers() {
 
 function renderCoverPanel() {
   const groups = CATEGORIAS.map((cat) => {
-    const items = currentProducts.filter((p) => p.categoria === cat.slug && p.imagenUrl);
+    const items = currentProducts.filter((p) => p.categoria === cat.slug && getProductImages(p).length > 0);
     const customUrl = customCovers[cat.slug] || "";
     const chosen = customUrl ? null : items.find((p) => p.portada === true);
     const auto = customUrl || chosen ? null : items.find((p) => p.activo !== false);
@@ -351,7 +358,7 @@ function renderCoverPanel() {
             .map(
               (p) => `
             <button type="button" class="cover-thumb ${!customUrl && p.id === selectedId ? "selected" : ""} ${p.activo === false ? "is-hidden" : ""}" data-cover="${esc(p.id)}" title="${esc(p.nombre)}${p.activo === false ? " (oculto)" : ""}" aria-label="Usar la foto de ${esc(p.nombre)} como portada">
-              <img src="${esc(optimizeImg(p.imagenUrl, 160))}" alt="" />
+              <img src="${esc(optimizeImg(getProductImages(p)[0], 160))}" alt="" />
               <span class="cover-check" aria-hidden="true">✓</span>
             </button>`
             )
@@ -487,15 +494,17 @@ function renderFolderTabs() {
 function rowHtml(p) {
   const stock = Number(p.stock) || 0;
   const oculto = p.activo === false;
+  const imgs = getProductImages(p);
   const badges = [
     p.portada && !customCovers[p.categoria] ? `<span class="admin-badge cover-badge">Portada</span>` : "",
+    imgs.length > 1 ? `<span class="admin-badge">${imgs.length} fotos</span>` : "",
     stock <= 0 ? `<span class="admin-badge sold">Sin stock</span>` : "",
     oculto ? `<span class="admin-badge hidden-badge">Oculto</span>` : ""
   ].join("");
 
   return `
     <div class="admin-row ${oculto ? "is-hidden" : ""}">
-      <img src="${esc(optimizeImg(p.imagenUrl, 160))}" alt="${esc(p.nombre)}" data-edit="${esc(p.id)}" class="clickable" />
+      <img src="${esc(optimizeImg(imgs[0] || "", 160))}" alt="${esc(p.nombre)}" data-edit="${esc(p.id)}" class="clickable" />
       <div>
         <p class="admin-row-title clickable" data-edit="${esc(p.id)}">${esc(p.nombre)} ${badges}</p>
         <p class="admin-row-meta">${formatPrice(p.precio)}</p>
@@ -593,17 +602,17 @@ adminProductList.addEventListener("click", async (e) => {
   }
 });
 
-/* ===== Ventana de edición (incluye borrar producto) ===== */
+/* ===== Ventana de edición (incluye borrar producto y fotos ordenables) ===== */
 let activeModal = null;
 let modalEscHandler = null;
-let editPreviewUrl = null;
+let editPhotos = null;
 
 function closeEditModal() {
   if (!activeModal) return;
   activeModal.remove();
   activeModal = null;
-  if (editPreviewUrl) URL.revokeObjectURL(editPreviewUrl);
-  editPreviewUrl = null;
+  editPhotos?.destroy();
+  editPhotos = null;
   document.body.classList.remove("no-scroll");
   document.removeEventListener("keydown", modalEscHandler);
 }
@@ -625,12 +634,15 @@ function openEditModal(product) {
         <button type="button" class="icon-btn" data-close aria-label="Cerrar">Cerrar</button>
       </div>
 
-      <div class="edit-current-img">
-        <img id="edImgPreview" src="${esc(optimizeImg(product.imagenUrl, 200))}" alt="Foto actual" />
-        <p id="edImgNote">Foto actual. Si no elegís otra, se conserva.</p>
-      </div>
-
       <form id="editForm" class="login-form">
+        <div class="field-group">
+          <label>Fotos del producto</label>
+          <div id="edPhotoManager"></div>
+        </div>
+        <div class="field-group">
+          <label for="edImagen">Agregar más fotos (opcional)</label>
+          <input type="file" id="edImagen" accept="image/*" multiple />
+        </div>
         <div class="field-group">
           <label for="edNombre">Nombre</label>
           <input type="text" id="edNombre" required value="${esc(product.nombre || "")}" />
@@ -656,10 +668,6 @@ function openEditModal(product) {
           <label for="edDescripcion">Descripción breve (opcional)</label>
           <textarea id="edDescripcion" rows="2">${esc(product.descripcion || "")}</textarea>
         </div>
-        <div class="field-group">
-          <label for="edImagen">Cambiar foto (opcional)</label>
-          <input type="file" id="edImagen" accept="image/*" />
-        </div>
         <label class="radio-option">
           <input type="checkbox" id="edActivo" ${product.activo !== false ? "checked" : ""} />
           <span>Visible en la tienda</span>
@@ -680,6 +688,9 @@ function openEditModal(product) {
 
   const q = (sel) => backdrop.querySelector(sel);
 
+  editPhotos = createPhotoManager(q("#edPhotoManager"), { max: MAX_PHOTOS });
+  editPhotos.setUrls(getProductImages(product));
+
   backdrop.addEventListener("click", (e) => {
     if (e.target === backdrop || e.target.closest("[data-close]")) closeEditModal();
   });
@@ -687,17 +698,9 @@ function openEditModal(product) {
   q("#edPrecio").addEventListener("input", () => updatePricePreview(q("#edPrecio"), q("#edPrecioPreview")));
 
   q("#edImagen").addEventListener("change", (ev) => {
-    const file = ev.target.files?.[0];
-    if (editPreviewUrl) URL.revokeObjectURL(editPreviewUrl);
-    editPreviewUrl = null;
-    if (!file) {
-      q("#edImgPreview").src = optimizeImg(product.imagenUrl, 200);
-      q("#edImgNote").textContent = "Foto actual. Si no elegís otra, se conserva.";
-      return;
-    }
-    editPreviewUrl = URL.createObjectURL(file);
-    q("#edImgPreview").src = editPreviewUrl;
-    q("#edImgNote").textContent = "Esta foto nueva reemplazará a la actual al guardar.";
+    const { skipped } = editPhotos.addFiles(ev.target.files);
+    ev.target.value = "";
+    if (skipped) toast(`Máximo ${MAX_PHOTOS} fotos por producto.`, true);
   });
 
   q("#edDeleteBtn").addEventListener("click", async () => {
@@ -729,15 +732,18 @@ function openEditModal(product) {
     saveBtn.textContent = "Guardando...";
 
     try {
-      const file = q("#edImagen").files?.[0];
-      validateImage(file);
+      const photos = editPhotos.getItems();
+      if (!photos.length) throw new Error("El producto necesita al menos una foto.");
+      photos.forEach((p) => validateImage(p.file));
 
       const categoria = q("#edCategoria").value;
-      let imagenUrl = product.imagenUrl || "";
-      if (file) {
-        saveBtn.textContent = "Subiendo foto...";
-        imagenUrl = await uploadToCloudinary(file, categoria);
-      }
+      const finalImages = await uploadInOrder(
+        photos,
+        (file) => uploadToCloudinary(file, categoria),
+        (i, total) => {
+          saveBtn.textContent = `Subiendo foto ${i} de ${total}...`;
+        }
+      );
 
       await updateDoc(doc(db, "productos", product.id), {
         nombre: q("#edNombre").value.trim(),
@@ -746,7 +752,8 @@ function openEditModal(product) {
         talles: parseTalles(q("#edTalles").value),
         stock: Math.max(0, Math.floor(Number(q("#edStock").value) || 0)),
         descripcion: q("#edDescripcion").value.trim(),
-        imagenUrl,
+        imagenUrl: finalImages[0],
+        imagenesUrl: finalImages,
         activo: q("#edActivo").checked,
         portada: categoria === product.categoria ? product.portada === true : false,
         actualizadoEn: serverTimestamp()
